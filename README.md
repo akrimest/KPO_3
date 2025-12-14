@@ -9,12 +9,12 @@
 Микросервис управления файлами и отправками студентов.
 
 Эндпоинты:
-- `POST /api/files/upload` - загрузка файла (multipart/form-data, до 50 МБ)
-- `GET /api/files/{fileId}/content` - получение содержимого файла
-- `GET /api/files/{fileId}/metadata` - получение метаданных файла
-- `POST /api/submissions` - создание отправки (studentName, assignmentId, fileId)
-- `GET /api/submissions/{submissionId}` - получение информации об отправке
-- `GET /api/submissions/assignment/{assignmentId}` - все отправки по заданию
+`POST /api/files/upload` - загрузка файла (multipart/form-data, до 50 МБ)
+`GET /api/files/{fileId}/content` - получение содержимого файла
+`GET /api/files/{fileId}/metadata` - получение метаданных файла
+`POST /api/submissions` - создание отправки (studentName, assignmentId, fileId)
+`GET /api/submissions/{submissionId}` - получение информации об отправке
+`GET /api/submissions/assignment/{assignmentId}` - все отправки по заданию
 
 База: SQLite (`Data/file-storing.db`). Таблицы: Files, Submissions с FK и индексами.
 
@@ -23,10 +23,10 @@
 Микросервис анализа на плагиат. Использует алгоритм Жаккара на основе 2-грамм для сравнения текстов.
 
 Эндпоинты:
-- `POST /api/analysis/analyze` – запуск анализа отправки (submissionId, fileId, assignmentId)
-- `GET /api/analysis/submission/{submissionId}/report` - отчет анализа по отправке
-- `GET /api/analysis/assignment/{assignmentId}/reports` - отчеты по всем отправкам задания
-- `GET /health` - проверка состояния
+`POST /api/analysis/analyze` – запуск анализа отправки (submissionId, fileId, assignmentId)
+`GET /api/analysis/submission/{submissionId}/report` - отчет анализа по отправке
+`GET /api/analysis/assignment/{assignmentId}/reports` - отчеты по всем отправкам задания
+`GET /health` - проверка состояния
 
 Логика: анализирует текущую отправку против всех предыдущих отправок по заданию, вычисляет процент схожести, флаг плагиата (>70%), сохраняет отчет в БД.
 
@@ -42,7 +42,6 @@
 `GET /api/gateway/assignments/{assignmentId}/reports` – агрегированная аналитика по заданию
 `GET /health` – проверка состояния
 
-Функции: валидация входных данных, управление ошибками (4xx/5xx), логирование операций, retry-политика для inter-service вызовов.
 
 ## Запуск через Docker
 
