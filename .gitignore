@@ -1,0 +1,60 @@
+## Compiled source
+*.com
+*.class
+*.dll
+*.exe
+*.o
+*.so
+
+## Packages
+*.7z
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip
+
+## Logs and databases
+*.log
+*.sqlite
+*.db
+logs/
+Data/
+uploads/
+
+## IDE
+.vs/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+## Build results
+bin/
+obj/
+*.user
+*.suo
+
+## NuGet
+*.nupkg
+.nuget/
+packages/
+
+## dotnet
+.dotnet/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## Runtime
+.env
+.env.local
+
+## Docker
+.dockerignore
+

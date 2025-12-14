@@ -1,0 +1,74 @@
+{
+	"info": {
+		"name": "Plagiarism Detection System",
+		"description": "Коллекция API запросов для системы антиплагиата",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "API Gateway",
+			"item": [
+				{
+					"name": "Submit Work",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "studentName",
+									"value": "Пример Наглядович",
+									"type": "text"
+								},
+								{
+									"key": "assignmentId",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "file",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/gateway/submissions",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "5000",
+							"path": ["api", "gateway", "submissions"]
+						}
+					}
+				},
+				{
+					"name": "Get Submission Report",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/gateway/submissions/1/report",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "5000",
+							"path": ["api", "gateway", "submissions", "1", "report"]
+						}
+					}
+				},
+				{
+					"name": "Get Assignment Reports",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/gateway/assignments/1/reports",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "5000",
+							"path": ["api", "gateway", "assignments", "1", "reports"]
+						}
+					}
+				},
+				{
+					"name": "Get Word Cloud",							"raw": "http://localhost:5000/api/gateway/submissions/1/wordcloud",							"path": ["api", "gateway", "submissions", "1", "wordcloud"]

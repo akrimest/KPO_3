@@ -1,0 +1,100 @@
+
+services:
+  file-storing-service:
+    build:
+      context: .
+      dockerfile: FileStoringService/Dockerfile
+    container_name: file-storing-service
+    ports:
+      - "5001:5001"
+    environment:
+      - ASPNETCORE_URLS=http://+:5001
+      - ASPNETCORE_ENVIRONMENT=Production
+    volumes:
+      - file-storage:/app/uploads
+      - file-logs:/app/logs
+      - file-data:/app/Data
+    networks:
+      - plagiarism-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:5001/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+
+  file-analysis-service:
+    build:
+      context: .
+      dockerfile: FileAnalysisService/Dockerfile
+    container_name: file-analysis-service
+    ports:
+      - "5002:5002"
+    environment:
+      - ASPNETCORE_URLS=http://+:5002
+      - ASPNETCORE_ENVIRONMENT=Production
+      - Services__FileStoringService__Url=http://file-storing-service:5001
+    volumes:
+      - analysis-logs:/app/logs
+      - analysis-data:/app/Data
+    networks:
+      - plagiarism-net
+    depends_on:
+      file-storing-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:5002/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: ApiGateway/Dockerfile
+    container_name: api-gateway
+    ports:
+      - "5000:5000"
+    environment:
+      - ASPNETCORE_URLS=http://+:5000
+      - ASPNETCORE_ENVIRONMENT=Production
+      - Services__FileStoringService__Url=http://file-storing-service:5001
+      - Services__FileAnalysisService__Url=http://file-analysis-service:5002
+    volumes:
+      - gateway-logs:/app/logs
+    networks:
+      - plagiarism-net
+    depends_on:
+      file-storing-service:
+        condition: service_healthy
+      file-analysis-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:5000/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+
+volumes:
+  file-storage:
+    driver: local
+  file-logs:
+    driver: local
+  gateway-logs:
+    driver: local
+  analysis-logs:
+    driver: local
+  analysis-data:
+    driver: local
+  file-data:
+    driver: local
+
+networks:
+  plagiarism-net:
+    driver: bridge
+
