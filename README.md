@@ -61,14 +61,14 @@ Swagger UI сервисов:
 
 1. Открыть Swagger Gateway: `http://localhost:5000/swagger`.
 2. Вызвать `POST /api/gateway/submissions`:
-   - `studentName` – имя студента;
-   - `assignmentId` – ID задания;
-   - `file` – текстовый файл.
+    `studentName` – имя студента;
+    `assignmentId` – ID задания;
+    `file` – текстовый файл.
 3. Получить `submissionId` из ответа.
 4. Вызвать `GET /api/gateway/submissions/{submissionId}/report`:
-   - Проверить `plagiarismDetected` и `plagiarismScore`.
+    Проверить `plagiarismDetected` и `plagiarismScore`.
 5. Для проверки аналитики по заданию:
-   - `GET /api/gateway/assignments/{assignmentId}/reports` – показывает количество отправок, процент с плагиатом, детали каждой отправки.
+    `GET /api/gateway/assignments/{assignmentId}/reports` – показывает количество отправок, процент с плагиатом, детали каждой отправки.
 
 Для чистой пересборки БД удалите файлы в `Data/` перед запуском.
 
